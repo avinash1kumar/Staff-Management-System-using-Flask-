@@ -1,0 +1,304 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.nav_container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.nav_link {
+    text-decoration: none;
+    color: #4b5563;
+    font-weight: 500;
+    height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #db6c6c;
+    border-radius: 4px;
+}
+
+.nav_link:hover {
+    /* color: #111827; */
+    background-color: #1f2937;
+    color: #e5e7eb;
+    border: none;
+}
+
+/* =========================
+MAIN CONTAINER
+========================= */
+
+.main_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+/* =========================
+PAGE HEADER
+========================= */
+
+.page_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page_header h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.page_header p {
+    color: #6b7280;
+}
+
+/* =========================
+BUTTONS
+========================= */
+
+.dashboard_btn,
+.primary_btn,
+.edit_btn,
+.delete_btn {
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+.dashboard_btn {
+    background: #111827;
+    color: white;
+    padding: 11px 18px;
+}
+
+.dashboard_btn:hover {
+    background: #374151;
+}
+
+.primary_btn {
+    width: 100%;
+    background: #111827;
+    color: white;
+    padding: 13px;
+    margin-top: 10px;
+}
+
+.primary_btn:hover {
+    background: #374151;
+}
+
+/* =========================
+FORM
+========================= */
+
+.form_card {
+    background: white;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.form_group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form_group label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form_group input {
+    padding: 12px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form_group input:focus {
+    border-color: #111827;
+}
+
+/* =========================
+STAFF TABLE
+========================= */
+
+.staff_table_card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.table_header,
+.staff_row {
+    display: grid;
+    grid-template-columns:60px 1.2fr 1.5fr 1.2fr 1fr 150px;
+    align-items: center;
+
+}
+
+.table_header {
+    background: #f9fafb;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.staff_row {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.staff_row:last-child {
+    border-bottom: none;
+}
+
+.staff_row:hover {
+    background: #fafafa;
+}
+
+.staff_id {
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.staff_name {
+    font-weight: 600;
+}
+
+/* =========================
+ACTION BUTTONS
+========================= */
+
+.action_buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.edit_btn {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 8px 13px;
+}
+
+.edit_btn:hover {
+    background: #e0e7ff;
+}
+
+.delete_btn {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 8px 13px;
+}
+
+.delete_btn:hover {
+    background: #fee2e2;
+}
+
+/* =========================
+FLASH MESSAGES
+========================= */
+
+.flash_message,
+.flash_delete_message {
+    padding: 12px 15px;
+    margin-top: 20px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.flash_message {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.flash_delete_message {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+/* =========================
+EMPTY STATE
+========================= */
+
+.empty_message {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty_message h3 {
+    margin-bottom: 8px;
+}
+
+.empty_message p {
+    color: #6b7280;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+
+    .page_header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .staff_table_card {
+        overflow-x: auto;
+    }
+
+    .table_header,
+    .staff_row {
+        min-width: 850px;
+    }
+
+}

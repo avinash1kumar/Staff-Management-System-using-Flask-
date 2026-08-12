@@ -1,5 +1,6 @@
 from flask import Flask, render_template, url_for, request, flash, redirect
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.exc import IntegrityError
 
 crud_app = Flask(__name__)
 crud_app.secret_key = "this is app"
@@ -16,19 +17,42 @@ def home():
 # ========= Create ==========
 @crud_app.route("/add-staff", methods=["POST"])
 def add_staff():
-    name = request.form.get("name")
-    address = request.form.get("address")
-    phone = request.form.get("phone")
-    city = request.form.get("city")
+    name = request.form.get("name").strip()
+    address = request.form.get("address").strip()
+    phone = request.form.get("phone").strip()
+    city = request.form.get("city").strip()
     
-    # if not name or not address or not phone or not city:
-    #     flash("Please fill all the input fields")
-    #     return redirect(url_for('home'))
+    if not name or not address or not phone or not city:
+        flash("Please fill all the input fields")
+        return redirect(url_for('home'))
     
-    staff_list = Staff(name=name, address=address, phone=phone, city=city)
+    # Name validation
+    # if name.i
     
-    db.session.add(staff_list)
-    db.session.commit()
+    # Phone number validation
+    if not phone.isdigit():
+        flash("Phone number must contains only digits")
+        return redirect(url_for("home"))
+    
+    # Phone number length
+    if len(phone) != 10:
+        flash("Phone number should be of 10 digits")
+        return redirect(url_for("home"))
+    
+    existing_staff = Staff.query.filter_by(phone=phone).first()
+    if existing_staff:
+        flash("Phone number already exists")
+        return redirect(url_for("home"))
+    
+    staff_list = Staff(name=name.title(), address=address, phone=phone, city=city)
+    
+    try:
+        db.session.add(staff_list)
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        flash("Phone number already exists")
+        return redirect(url_for("home"))
     
     flash("Data added")
     return redirect(url_for("home"))
@@ -36,7 +60,8 @@ def add_staff():
 # ========== Read ============
 @crud_app.route("/staff")
 def show_staff():
-    staff = Staff.query.all()
+    staff = Staff.query.order_by(Staff.name).all()
+    # staff = Staff.query.all()
     return render_template("staff.html", staff=staff)
 
 # ========== Update ==========
@@ -60,10 +85,36 @@ def edit_staff(id):
         return "staff not found"
     
     if request.method=="POST":
-        staff.name = request.form.get("name")
-        staff.address = request.form.get("address")
-        staff.phone = request.form.get("phone")
-        staff.city = request.form.get("city")
+        name = request.form.get("name")
+        address = request.form.get("address")
+        phone = request.form.get("phone")
+        city = request.form.get("city")
+        
+        if not name or not address or not phone or not city:
+            flash("Please fill all the inputs fields")
+            return redirect(url_for("edit_staff", id=id))
+        
+        if not phone.isdigit():
+            flash("Phone number must contain only digits")
+            return redirect(url_for("edit_staff", id=id))
+        
+        if len(phone) != 10:
+            flash("Phone number should contain 10 digits")
+            return redirect(url_for("edit_staff", id=id))
+        
+        existing_staff = Staff.query.filter(
+            Staff.phone == phone,
+            Staff.id != id
+        ).first()
+
+        if existing_staff:
+            flash("Phone number already exists")
+            return redirect(url_for("edit_staff", id=id))
+            
+        staff.name = name.title()
+        staff.address = address
+        staff.phone = phone
+        staff.city = city
         
         db.session.commit()
         
@@ -106,11 +157,19 @@ class Staff(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     name = db.Column(db.String(50))
     address = db.Column(db.String(100))
-    phone = db.Column(db.String(15))
+    phone = db.Column(db.String(15) , unique=True)
     city = db.Column(db.String(30))
     
 with crud_app.app_context():
     db.create_all()
+    # total_staff = Staff.query.count()
+    # print(f"total_staff: {total_staff}")
+    # total_staffOfPatna = Staff.query.filter_by(city="Patna").count()
+    # print(f"staffOfPatna: {total_staffOfPatna}")
+    # staffNameInAssorder = Staff.query.order_by(Staff.name).all()
+    # for staff in staffNameInAssorder:
+    #     print(repr(staff.name))
+    
     
     
     

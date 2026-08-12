@@ -18,7 +18,15 @@
 </div>
 
 <div class="form_card">
-
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash_message">
+                {{ message }}
+            </p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
 
 <form method="POST"
       action="{{ url_for('edit_staff', id=staff.id) }}">
@@ -29,7 +37,7 @@
             type="text"
             name="name"
             value="{{ staff.name }}"
-            required>
+            >
     </div>
 
 
@@ -39,7 +47,7 @@
             type="text"
             name="address"
             value="{{ staff.address }}"
-            required>
+            >
     </div>
 
 
@@ -49,7 +57,7 @@
             type="text"
             name="phone"
             value="{{ staff.phone }}"
-            required>
+            >
     </div>
 
 
@@ -59,7 +67,7 @@
             type="text"
             name="city"
             value="{{ staff.city }}"
-            required>
+            >
     </div>
 
 
@@ -70,15 +78,7 @@
 </form>
 
 
-{% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <p class="flash_message">
-                {{ message }}
-            </p>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
+
 
 
 </div>
